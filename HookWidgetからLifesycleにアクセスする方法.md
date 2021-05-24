@@ -110,21 +110,14 @@ class MyApp extends HookWidget {
     ]);
     context.read(bgmProvider).state = await soundEffect.loop('sounds/bgm.mp3',
         volume: 0.2, isNotification: true);
-
-    context.read(initBgmProvider).state = true;
   }
 
   @override
   Widget build(BuildContext context) {
-    final bool bgmFlg = useProvider(initBgmProvider).state;
     final AudioCache soundEffect = useProvider(soundEffectProvider).state;
     // final AudioPlayer bgm = useProvider(bgmProvider).state;
     useWidgetLifecycleObserver(
         context, context.read(bgmProvider).state, soundEffect);
-
-    // if (!bgmFlg) {
-    //   initSoundAction(context);
-    // }
 
     return MaterialApp(
       title: 'LateralThinking',
@@ -188,4 +181,3 @@ class MyApp extends HookWidget {
     );
   }
 }
-```
